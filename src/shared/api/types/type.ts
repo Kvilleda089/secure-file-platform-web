@@ -1,0 +1,34 @@
+export type Role = {
+  id: number
+  code: string
+  name: string
+  hierarchyLevel: number
+  requiresArea: boolean
+  managesAreas: boolean
+}
+
+export type Area = {
+  id: string
+  name: string
+  isActive: boolean
+}
+
+export type User = {
+  id: string
+  firstName: string
+  lastName: string
+  username: string
+  email: string
+  isActive: boolean
+  role: { id: number; name: string }
+  area: { id: string; name: string } | null
+  managedAreas: { area: { id: string; name: string } }[]
+  createdAt: string
+}
+
+export type ApiResponse<T> = {
+  statusCode: number
+  message: string
+  data: T
+  pagination?: { lastPage: number }
+}
