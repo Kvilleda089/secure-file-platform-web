@@ -1,18 +1,21 @@
+import { ProtectedRoute } from './ProtectedRoute'
+import { ErrorScreen } from '../shared/components/ErrorScreen'
+import { LoginPage } from '../features/auth/LoginPage'
+import { Layout } from './Layout'
+import { SettingsPage } from '../features/settings/SettingsPage'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
-
 import { AreasPage } from '../features/settings/areas/AreasPage'
 import { RolesPage } from '../features/settings/roles/RolesPage'
 import { UsersPage } from '../features/settings/users/UsersPage'
-import { Layout } from './Layout'
-import { LoginPage } from '../features/auth/LoginPage'
-import { SettingsPage } from '../features/settings/SettingsPage'
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
+  { path: '/401', element: <ErrorScreen title="No autorizado" message="Tu sesión no es válida o ya venció." /> },
   {
-    element: <Layout />,
-    children: [
-      {
+    element: <ProtectedRoute />,
+    children: [{
+      element: <Layout />,
+      children: [{
         path: '/configuraciones',
         element: <SettingsPage />,
         children: [
@@ -21,8 +24,8 @@ export const router = createBrowserRouter([
           { path: 'roles', element: <RolesPage /> },
           { path: 'usuarios', element: <UsersPage /> },
         ],
-      },
-    ],
+      }],
+    }],
   },
   { path: '*', element: <Navigate to="/login" replace /> },
 ])

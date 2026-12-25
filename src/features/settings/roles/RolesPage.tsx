@@ -51,7 +51,6 @@ export function RolesPage() {
         title="Roles" createLabel="Crear rol" onCreate={() => setDialog({})}
         list={list} page={page} onPageChange={setPage} notice={notice}
         columns={[
-          { header: 'Código', render: (r) => r.code },
           { header: 'Nombre', render: (r) => r.name },
           { header: 'Nivel', render: (r) => r.hierarchyLevel },
           { header: 'Requiere área', render: (r) => (r.requiresArea ? 'Sí' : 'No') },

@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react'
 import type { ApiResponse } from './types/type'
 
+export class ApiError extends Error {
+  status: number
+  constructor(message: string, status: number) {
+    super(message)
+    this.status = status
+  }
+}
+
 export async function api<T>(path: string, method = 'GET', body?: unknown) {
   const res = await fetch(`/api${path}`, {
     method,
@@ -8,7 +16,13 @@ export async function api<T>(path: string, method = 'GET', body?: unknown) {
     body: body ? JSON.stringify(body) : undefined,
   })
   const json = await res.json().catch(() => null)
-  if (!res.ok || !json) throw new Error([json?.message ?? 'No se pudo conectar con la API'].flat().join('. '))
+
+  // Sesión vencida o usuario desactivado mientras usaba la app
+  if (res.status === 401 && !path.startsWith('/auth/')) window.location.assign('/401')
+
+  if (!res.ok || (!json && res.status !== 204)) {
+    throw new ApiError([json?.message ?? 'No se pudo conectar con la API'].flat().join('. '), res.status)
+  }
   return json as ApiResponse<T>
 }
 

@@ -32,3 +32,10 @@ export type ApiResponse<T> = {
   data: T
   pagination?: { lastPage: number }
 }
+
+export type SessionUser = { 
+  id: string
+  firstName: string
+  lastName: string
+  role: { code: string; hierarchyLevel: number }
+}

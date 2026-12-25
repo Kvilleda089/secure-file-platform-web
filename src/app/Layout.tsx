@@ -1,15 +1,28 @@
-import { Link, Outlet } from 'react-router-dom'
+import { Outlet, useNavigate, useOutletContext } from 'react-router-dom'
+import { useSave } from '../shared/api/useSave'
+import type { SessionUser } from '../shared/api/types/type'
 
 export function Layout() {
+  const user = useOutletContext<SessionUser>()
+  const navigate = useNavigate()
+  const { save, error } = useSave()
+
+  const logout = async () => {
+    const r = await save('/auth/logout', 'POST', undefined)
+    if (r) navigate('/login')
+  }
+
   return (
     <>
       <header>
         <strong>Archivos seguros</strong>
-        <Link to="/login">Cerrar sesión</Link>
+        <div className="toolbar">
+          <span>{user.firstName} {user.lastName}</span>
+          <button type="button" onClick={logout}>Cerrar sesión</button>
+        </div>
       </header>
-      <main>
-        <Outlet />
-      </main>
+      {error && <p role="alert">{error}</p>}
+      <main><Outlet /></main>
     </>
   )
 }
