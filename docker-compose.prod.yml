@@ -1,0 +1,13 @@
+name: sfp-web
+
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    networks: [sfp]
+
+# Red de la API, para que su Caddy pueda llegar a la web
+networks:
+  sfp:
+    external: true
+    name: sfp-prod_default
