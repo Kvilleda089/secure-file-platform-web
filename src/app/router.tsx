@@ -9,6 +9,8 @@ import { UsersPage } from '../features/settings/users/UsersPage'
 import { ErrorScreen } from '../shared/components/ErrorScreen'
 import { FilesPage } from '../features/files/FilesPage'
 import { AdminRoute } from './AdminRoute'
+import { AuditRoute } from './AuditRoute'
+import { AuditPage } from '../features/audit/AuditPage'
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
@@ -19,6 +21,7 @@ export const router = createBrowserRouter([
       element: <Layout />,
       children: [
         { path: '/archivos', element: <FilesPage /> },
+        { element: <AuditRoute />, children: [{ path: '/historial', element: <AuditPage /> }] },
         {
           element: <AdminRoute />,
           children: [{

@@ -24,7 +24,7 @@ function RoleForm({ role, onClose, onSaved }: { role?: Role; onClose: () => void
       {!role && (
         <>
           <label>Código<input required pattern="[A-Z_]{3,30}" title="3 a 30 mayúsculas o guion bajo" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })} /></label>
-          <label>Nivel<input type="number" required min={1} max={10} value={form.hierarchyLevel} onChange={(e) => setForm({ ...form, hierarchyLevel: Number(e.target.value) })} /></label>
+          <label>Nivel<input type="number" required min={1} max={4} value={form.hierarchyLevel} onChange={(e) => setForm({ ...form, hierarchyLevel: Number(e.target.value) })} /></label>
           <label className="check"><input type="checkbox" checked={form.requiresArea} onChange={(e) => setForm({ ...form, requiresArea: e.target.checked })} />Requiere área</label>
           <label className="check"><input type="checkbox" checked={form.managesAreas} onChange={(e) => setForm({ ...form, managesAreas: e.target.checked })} />Gestiona áreas</label>
         </>

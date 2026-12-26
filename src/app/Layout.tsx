@@ -15,9 +15,10 @@ export function Layout() {
   return (
     <>
       <header>
-        <strong>Archivos seguros</strong>
+        <strong className="brand"><img src="/favicon.svg" alt="" width="28" height="28" />Archivos seguros</strong>
         <nav className="mainnav">
           <NavLink to="/archivos">Archivos</NavLink>
+          {user.role.hierarchyLevel >= 3 && <NavLink to="/historial">Historial</NavLink>}
           {user.role.code === 'ADMIN' && <NavLink to="/configuraciones">Configuraciones</NavLink>}
         </nav>
         <div className="toolbar">

@@ -97,3 +97,5 @@ dialog:has(.preview) { width: min(80rem, 96vw); }
 .preview { width: 100%; border: 0; border-radius: 6px; }
 iframe.preview { height: calc(100vh - 14rem); }
 img.preview { max-height: calc(100vh - 14rem); object-fit: contain; }
+
+.brand { display: flex; align-items: center; gap: .6rem; }
