@@ -18,6 +18,7 @@ export function Layout() {
         <strong>Archivos seguros</strong>
         <nav className="mainnav">
           <NavLink to="/archivos">Archivos</NavLink>
+          {user.role.hierarchyLevel >= 3 && <NavLink to="/historial">Historial</NavLink>}
           {user.role.code === 'ADMIN' && <NavLink to="/configuraciones">Configuraciones</NavLink>}
         </nav>
         <div className="toolbar">
