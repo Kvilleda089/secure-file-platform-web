@@ -7,9 +7,10 @@ type Props = {
   onClose: () => void
   onSubmit?: () => void
   children: ReactNode
+  submitLabel?: string
 }
 
-export function FormDialog({ title, saving, error, onClose, onSubmit, children }: Props) {
+export function FormDialog({ title, saving, error, onClose, onSubmit, children, submitLabel = 'Guardar' }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => ref.current?.showModal(), [])
 
@@ -26,7 +27,7 @@ export function FormDialog({ title, saving, error, onClose, onSubmit, children }
         {error && <p role="alert">{error}</p>}
         <div className="row">
           <button type="button" onClick={onClose}>{onSubmit ? 'Cancelar' : 'Cerrar'}</button>
-          {onSubmit && <button disabled={saving}>Guardar</button>}
+          {onSubmit && <button disabled={saving}>{submitLabel}</button>}
         </div>
       </form>
     </dialog>

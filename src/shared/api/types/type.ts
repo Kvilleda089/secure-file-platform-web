@@ -38,4 +38,29 @@ export type SessionUser = {
   firstName: string
   lastName: string
   role: { code: string; hierarchyLevel: number }
+  managedAreaIds: string[]
+}
+
+export type FileItem = {
+  id: string
+  originalName: string
+  mimeType: string
+  sizeBytes: number
+  createdAt: string
+  area: { id: string; name: string } | null
+  uploadedBy: { id: string; firstName: string; lastName: string }
+}
+
+export type AuditAction =
+  | 'LOGIN' | 'LOGIN_FAILED' | 'LOGOUT'
+  | 'FILE_UPLOAD' | 'FILE_DOWNLOAD' | 'FILE_DELETE' | 'ACCESS_DENIED'
+
+export type AuditLog = {
+  id: string
+  createdAt: string
+  action: AuditAction
+  actorEmail: string | null
+  fileName: string | null
+  ipAddress: string
+  detail: string | null
 }

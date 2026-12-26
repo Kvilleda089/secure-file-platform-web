@@ -5,11 +5,12 @@ export function useSave() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
 
-  async function save<T>(path: string, method: string, body: unknown) {
+  /** Ejecuta cualquier petición controlando el estado de carga y el error */
+  async function run<T>(request: () => Promise<T>) {
     setSaving(true)
     setError('')
     try {
-      return await api<T>(path, method, body)
+      return await request()
     } catch (e) {
       setError((e as Error).message)
       return null
@@ -18,5 +19,7 @@ export function useSave() {
     }
   }
 
-  return { save, saving, error }
+  const save = <T,>(path: string, method: string, body?: unknown) => run(() => api<T>(path, method, body))
+
+  return { save, run, saving, error }
 }
