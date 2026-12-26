@@ -1,4 +1,4 @@
-import { Outlet, useNavigate, useOutletContext } from 'react-router-dom'
+import { NavLink, Outlet, useNavigate, useOutletContext } from 'react-router-dom'
 import { useSave } from '../shared/api/useSave'
 import type { SessionUser } from '../shared/api/types/type'
 
@@ -16,13 +16,17 @@ export function Layout() {
     <>
       <header>
         <strong>Archivos seguros</strong>
+        <nav className="mainnav">
+          <NavLink to="/archivos">Archivos</NavLink>
+          {user.role.code === 'ADMIN' && <NavLink to="/configuraciones">Configuraciones</NavLink>}
+        </nav>
         <div className="toolbar">
           <span>{user.firstName} {user.lastName}</span>
           <button type="button" onClick={logout}>Cerrar sesión</button>
         </div>
       </header>
       {error && <p role="alert">{error}</p>}
-      <main><Outlet /></main>
+      <main><Outlet context={user} /></main>
     </>
   )
 }
