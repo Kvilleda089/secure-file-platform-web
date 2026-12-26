@@ -1,0 +1,12 @@
+:80 {
+	root * /srv
+	header {
+		Content-Security-Policy "default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-src blob:; object-src blob:; base-uri 'self'; frame-ancestors 'self'"
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy no-referrer
+		Strict-Transport-Security "max-age=31536000"
+	}
+	try_files {path} /index.html
+	file_server
+}
