@@ -85,3 +85,15 @@ dialog .row { justify-content: flex-end; margin: 0; }
 
 .error-screen { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: .75rem; text-align: center; padding: 1rem; }
 .error-code { margin: 0; font-size: clamp(6rem, 22vw, 14rem); font-weight: 800; line-height: 1; color: var(--brand); }
+
+.mainnav { margin: 0; border: 0; }
+.search { max-width: 20rem; margin: 1rem 0; }
+.dropzone { display: grid; justify-items: center; gap: .5rem; padding: 2rem 1rem; text-align: center; border: 2px dashed var(--line); border-radius: 8px; cursor: pointer; }
+.dropzone:hover { border-color: var(--brand); }
+.dropzone small { color: var(--muted); font-weight: 400; }
+
+/* Vista previa de archivos */
+dialog:has(.preview) { width: min(80rem, 96vw); }
+.preview { width: 100%; border: 0; border-radius: 6px; }
+iframe.preview { height: calc(100vh - 14rem); }
+img.preview { max-height: calc(100vh - 14rem); object-fit: contain; }

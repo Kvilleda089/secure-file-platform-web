@@ -12,7 +12,7 @@ export function LoginPage() {
   const submit = async (e: SyntheticEvent) => {
     e.preventDefault()
     const r = await save('/auth/login', 'POST', { identifier: identifier.trim(), password })
-    if (r) navigate('/configuraciones/areas')
+    if (r) navigate('/archivos')
   }
 
   return (

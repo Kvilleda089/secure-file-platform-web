@@ -20,8 +20,5 @@ export function ProtectedRoute() {
       : <ErrorScreen code="Ups" title="No pudimos validar tu sesión" message={error.message} />
   }
   if (!user) return <p className="error-screen">Cargando…</p>
-  if (user.role.code !== 'ADMIN') {
-    return <ErrorScreen code="403" title="Acceso denegado" message="Solo el administrador puede entrar aquí." />
-  }
   return <Outlet context={user} />
 }
