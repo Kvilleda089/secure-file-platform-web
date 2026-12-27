@@ -1,75 +1,60 @@
-# React + TypeScript + Vite
+# Secure File Platform - Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web para gestionar archivos de forma segura, con acceso según rol y área.
 
-Currently, two official plugins are available:
+**Stack:** React 19, TypeScript, Vite y Docker.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Ambiente de pruebas:** https://secure-files-kv.westus3.cloudapp.azure.com
 
-## React Compiler
+**API:** https://github.com/Kvilleda089/secure-file-platform-api
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Requisitos
 
-## Expanding the ESLint configuration
+- Node.js 22
+- La API ejecutándose
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Instalación local
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm ci
+cp .env.example .env
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+En `.env` se indica la URL de la API:
 
 ```
+SECURE_FILE_PLATFORM_API=http://localhost:3008
+```
+
+En local, Vite redirige las peticiones `/api` a esa URL.
+
+## Comandos
+
+| Comando | Descripción |
+|---|---|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run lint` | Revisión del código |
+| `npm run build` | Compilación de producción |
+
+## Pantallas
+
+- Inicio de sesión.
+- Archivos: subir, buscar, ver, descargar y eliminar.
+- Auditoría: según el rol.
+- Configuración: usuarios, áreas y roles (administrador).
+
+## Despliegue
+
+La imagen compila la aplicación y la sirve con Caddy. El contenedor se conecta a la red de la API, que se encarga del HTTPS, así que la API debe estar levantada primero.
+
+```bash
+docker compose -f docker-compose.prod.yml up -d --build
+```
+
+## CI/CD
+
+- **CI:** en cada Pull Request hacia `quality-assurance` ejecuta lint y compilación.
+- **CD:** al integrar en `master` despliega en el ambiente de pruebas.
+
+Flujo de ramas: `feature/*` → `develop` → `quality-assurance` → `master`.
