@@ -24,7 +24,7 @@ npm run dev
 En `.env` se indica la URL de la API:
 
 ```
-SECURE_FILE_PLATFORM_API=http://localhost:3008
+SECURE_FILE_PLATFORM_API=http://localhost:3000
 ```
 
 En local, Vite redirige las peticiones `/api` a esa URL.
