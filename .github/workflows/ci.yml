@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
     branches: [develop, quality-assurance, master]
-    workflow_call:
+  workflow_call:
 jobs:
   build:
     runs-on: ubuntu-latest
